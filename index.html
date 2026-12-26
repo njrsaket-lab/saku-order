@@ -343,7 +343,7 @@ body{background-image:radial-gradient(color-mix(in srgb,var(--border) 70%,transp
     <div class="nav-card" onclick="goNav('weekly')">
       <span class="nav-card-emo">🍜</span>
       <div class="nav-card-name">Today's Bowl</div>
-      <div class="nav-card-sub">Week 75 · 21–26 Dec</div>
+      <div class="nav-card-sub">Week 76 · 28 Dec – 2 Jan</div>
     </div>
     <div class="nav-card" onclick="goNav('subs')">
       <span class="nav-card-emo">📦</span>
@@ -381,17 +381,17 @@ body{background-image:radial-gradient(color-mix(in srgb,var(--border) 70%,transp
 <!-- ══ SCREEN: TODAY'S WEEKLY BOWL ═══════════════════════════════════════ -->
 <div class="scr" id="scr-weekly">
   <div class="pg-title">🍜 Today's Bowl &amp; Soup</div>
-  <div class="pg-sub">Week 75 · 21–26 Dec 2026 · Rs 179 half / Rs 280 full · +Rs 120 soup (200ml)<br>Tap a day to peek inside &amp; grab your bowl 🥄</div>
+  <div class="pg-sub">Week 76 · 28 Dec 2026 – 2 Jan 2027 · Rs 179 half / Rs 280 full · +Rs 120 soup (300ml)<br>Tap a day to peek inside &amp; grab your bowl 🥄</div>
 
   <div style="background:var(--card);border:2.5px solid var(--soup);border-radius:var(--r);padding:14px;margin-bottom:14px;">
-  <div style="font-family:Fredoka One,cursive;font-size:16px;color:var(--soup);margin-bottom:9px;">🍵 This Week&#39;s Soups &nbsp;<span style="font-size:11px;font-weight:700;color:var(--fg2);">21–26 Dec · 200ml warm cup · Rs 120</span></div>
+  <div style="font-family:Fredoka One,cursive;font-size:16px;color:var(--soup);margin-bottom:9px;">🍵 This Week&#39;s Soups &nbsp;<span style="font-size:11px;font-weight:700;color:var(--fg2);">28 Dec – 2 Jan · 300ml warm cup · Rs 120</span></div>
   <div style="display:grid;gap:7px;font-size:11px;">
-    <div><strong>Mon 21</strong> — Garlic Pepper Clear Vegetable Soup · 70 kcal · 2g P</div>
-    <div><strong>Tue 22</strong> — Pumpkin Ginger Soup · 110 kcal · 2g P</div>
-    <div><strong>Wed 23</strong> — Tomato Dhaniya Shorba · 80 kcal · 2g P</div>
-    <div><strong>Thu 24</strong> — Yellow Moong &amp; Lauki Soup · 120 kcal · 7g P</div>
-    <div><strong>Fri 25</strong> — Sweet Corn &amp; Spring Onion Soup · 100 kcal · 3g P</div>
-    <div><strong>Sat 26</strong> — Lemon Coriander Ginger Soup · 70 kcal · 3g P</div>
+    <div><strong>Mon 28</strong> — Pumpkin Coconut Lemongrass · 220–260 kcal · 6–8g P</div>
+    <div><strong>Tue 29</strong> — Roasted Tomato Basil &amp; Moong · 220–260 kcal · 11–14g P</div>
+    <div><strong>Wed 30</strong> — Roasted Cauliflower &amp; White Bean · 250–290 kcal · 12–15g P</div>
+    <div><strong>Thu 31</strong> — Sweet Corn Coconut Chowder · 250–290 kcal · 7–9g P</div>
+    <div><strong>Fri 1</strong> — Broccoli Almond · 230–270 kcal · 9–12g P</div>
+    <div><strong>Sat 2</strong> — Spinach &amp; Green Pea · 220–260 kcal · 10–13g P</div>
   </div>
 </div>
 
@@ -1057,12 +1057,18 @@ body{background-image:radial-gradient(color-mix(in srgb,var(--border) 70%,transp
 <!-- ══ SCREEN: CHECKOUT ═══════════════════════════════════════════════════ -->
 <div class="scr" id="scr-checkout">
   <div class="pg-title">🛒 Checkout</div>
-  <div class="pg-sub">Almost yum-time! 🥳 Check your order, add your details, then send it to us on WhatsApp.</div>
+  <div class="pg-sub">Almost yum-time! 🥳 Fill in the details below so we can get your order exactly right. Fields marked * are required.</div>
 
   <div class="chk-step">
     <div class="chk-title">📋 Your Order</div>
     <div id="sumContent"></div>
     <div class="note-box">Each bowl and soup is made fresh for the day shown against it. Use − / + to change quantities here.</div>
+  </div>
+
+  <div class="chk-step" id="dateBlock" style="display:none;">
+    <div class="chk-title">📅 Date for Your Other Items *</div>
+    <input class="fi" id="whenDate" type="date">
+    <div class="note-box">Bowls &amp; soups come on their menu days. Pick the day you want your Classics, Sips and Bakery items.</div>
   </div>
 
   <div class="chk-step" id="subBlock" style="display:none;">
@@ -1077,24 +1083,30 @@ body{background-image:radial-gradient(color-mix(in srgb,var(--border) 70%,transp
     <input class="fi" id="custName" type="text" placeholder="What should we call you?" autocomplete="name">
     <label class="fl">WhatsApp Number * 📱</label>
     <input class="fi" id="custPhone" type="tel" inputmode="numeric" placeholder="10-digit mobile number" autocomplete="tel">
+    <label class="fl">Alternate Number (optional)</label>
+    <input class="fi" id="custAlt" type="tel" inputmode="numeric" placeholder="Someone we can call if you're unreachable">
   </div>
 
   <div class="chk-step">
-    <div class="chk-title">🚚 Delivery or Pick-up?</div>
+    <div class="chk-title">🚚 Delivery or Pick-up? *</div>
     <div class="dtabs">
       <div class="dtab on" id="dtab-d" onclick="setDtype(0)">🛵 Home Delivery</div>
       <div class="dtab" id="dtab-p" onclick="setDtype(1)">🏃 Self Pick-up</div>
     </div>
     <div id="addrBlock">
       <label class="fl" style="margin-top:0;">Flat / House / Building *</label>
-      <input class="fi" id="custAddr" type="text" placeholder="e.g. Flat 4B, Shanti Heights">
+      <input class="fi" id="custAddr" type="text" placeholder="e.g. Flat 4B, Shanti Heights, Wing A">
       <label class="fl">Street &amp; Area / Locality *</label>
       <input class="fi" id="custArea" type="text" placeholder="e.g. Paud Road, Kothrud">
       <label class="fl">Landmark (optional)</label>
       <input class="fi" id="custLandmark" type="text" placeholder="e.g. near D-Mart">
-      <label class="fl">PIN Code (optional)</label>
+      <label class="fl">PIN Code *</label>
       <input class="fi" id="custPin" type="tel" inputmode="numeric" placeholder="6-digit PIN" maxlength="6">
-      <div class="note-box">🛵 Free delivery within 3 km of Kothrud. Rs 20–40 extra may apply beyond 3 km — we'll confirm before delivery.</div>
+      <label class="fl">Google Maps Link (optional)</label>
+      <input class="fi" id="custMap" type="text" placeholder="Paste your location link">
+      <label class="fl">Delivery Instructions (optional)</label>
+      <input class="fi" id="custInstr" type="text" placeholder="e.g. Call on arrival, leave with security">
+      <div class="note-box">🛵 Free delivery within 3 km of Kothrud. Rs 20–40 extra may apply beyond 3 km — we'll confirm before delivery. Delivery 5:30–7:30 PM.</div>
     </div>
     <div id="pickupBlock" style="display:none;">
       <div class="info-box" style="margin-bottom:0;">📍 <strong>Saku Kitchen, Kothrud, Pune</strong><br>Pick-up: 5:30–7:30 PM · We'll WhatsApp you the exact address once confirmed.</div>
@@ -1102,13 +1114,32 @@ body{background-image:radial-gradient(color-mix(in srgb,var(--border) 70%,transp
   </div>
 
   <div class="chk-step">
-    <div class="chk-title">💬 Special Requests</div>
-    <textarea class="fi" id="specialReq" placeholder="Allergies, spice level, dietary notes, which day/time, delivery instructions..."></textarea>
+    <div class="chk-title">🥜 Allergies &amp; Special Requests</div>
+    <label class="fl" style="margin-top:0;">Any food allergies? *</label>
+    <select class="fi" id="allergyMode">
+      <option value="">Choose…</option>
+      <option value="none">No allergies</option>
+      <option value="yes">Yes — I'll describe below</option>
+    </select>
+    <label class="fl">Special requests (optional unless you have an allergy)</label>
+    <textarea class="fi" id="specialReq" placeholder="Allergy details, spice level, changes, anything else we should know..."></textarea>
   </div>
 
   <div class="chk-step">
-    <div class="chk-title">💰 Payment</div>
-    <div class="green-box" style="margin-bottom:0;">Cash or UPI<br><strong>UPI ID:</strong> hngho95117130@barodampay<br><strong>Name:</strong> HNG HOSPITALITY LLP<br><span style="font-size:10px;">✅ Send the payment screenshot on WhatsApp after transfer</span></div>
+    <div class="chk-title">💰 Payment *</div>
+    <select class="fi" id="payMode">
+      <option value="">How will you pay?</option>
+      <option value="upi">UPI</option>
+      <option value="cash">Cash on delivery / pick-up</option>
+    </select>
+    <div class="green-box" style="margin:10px 0 0;">UPI ID: <strong>hngho95117130@barodampay</strong><br>Name: <strong>HNG HOSPITALITY LLP</strong><br><span style="font-size:10px;">✅ If you pay by UPI, send the payment screenshot on WhatsApp after transfer</span></div>
+  </div>
+
+  <div class="chk-step">
+    <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;font-weight:800;line-height:1.5;cursor:pointer;">
+      <input type="checkbox" id="confirmChk" style="width:22px;height:22px;flex-shrink:0;margin-top:1px;accent-color:var(--blue);">
+      <span>I've checked my order, phone number and address — they are correct. *</span>
+    </label>
   </div>
 
   <div class="err" id="err-chk"></div>
@@ -1223,11 +1254,11 @@ function updateFloat(){
 }
 
 // ── Weekly menu (data injected by build script) ──
-var WEEK_NO = 75;
-var WEEK_LABEL = "21–26 Dec 2026";
-var WEEKLY = [{"day": "Monday", "date": "Mon 21 Dec", "iso": "2026-12-21", "name": "Citrus Spice Sunrise", "emoji": "🍊", "theme": "SOUTH INDIAN × PERI-PERI × ORANGE", "short": "Soya beans and black urad in coconut chutney over jeera-style red rice, with orange-sesame lettuce and roasted veggies.", "desc": "Soft-cooked soya beans and whole black urad are sautéed in a chana dal, green tomato and coconut chutney with a mustard, curry leaf and hing tadka. They sit on jeera-style red rice with raisins, cashews and almonds, with orange-sesame lettuce and roasted baby corn, sweet potato and cherry tomato in peanut chutney. Finished with tamarind and amla bites and an orange, jaggery and peanut butter dressing.", "heat": "Mild-medium", "inside": [["Protein", "Soft-cooked soya beans and whole black urad, sautéed in a chana dal, green tomato and coconut chutney. Finished with a mustard seed, urad dal, curry leaf and hing tadka. Tangy-sweet with a little jaggery."], ["Grain", "Red rice cooked jeera-style, tossed with raisins, cashews and almonds, seasoned with a mild peri-peri magic masala."], ["Leafy", "Lettuce blanched in orange-sesame water, tossed with orange segments, a little jaggery, roasted sesame and a pinch of salt."], ["Veggies", "Baby corn, sweet potato and cherry tomato, roasted and coated in Maharashtrian dry peanut chutney."], ["Topping", "Tamarind and amla bites in black salt, chilli and chaat masala. Crispy curry leaves for crunch."], ["Dressing", "Orange, jaggery and peanut butter with roasted saunf, ginger and black salt."]], "macros": ["620–720 kcal", "P 28–34g", "C 75–90g", "F 22–28g"], "soup": "Garlic Pepper Clear Vegetable Soup", "soupEmoji": "🥕", "soupStyle": "light", "soupDesc": "A clear broth of finely chopped carrot, beans, cabbage and spring onion with sautéed garlic, cracked black pepper and a few drops of lemon. It keeps things light next to the rich, nutty bowl.", "soupMac": "70 kcal · 2g P · 11g C · 2g F", "combo": "690–790 kcal · 30–36g protein"}, {"day": "Tuesday", "date": "Tue 22 Dec", "iso": "2026-12-22", "name": "Tangy Tide", "emoji": "🌊", "theme": "KONKAN COAST", "short": "Horse gram and seared paneer sukka-style over lemon-style jowar, with methi, cabbage thoran and solkadhi.", "desc": "Horse gram (kulith) and pan-seared paneer are cooked sukka-style with roasted coconut, mild Malvani masala, kokum and a touch of jaggery. They're served over jowar cooked like lemon rice, with garlicky methi and a cabbage, carrot and French bean thoran. Topped with kokum candy bits and roasted coconut chips, and dressed with a cooling coconut-kokum solkadhi.", "heat": "Mild-medium", "inside": [["Protein", "Horse gram (kulith) and pan-seared paneer, cooked sukka-style with roasted coconut, mild Malvani masala, kokum and a touch of jaggery."], ["Grain", "Jowar cooked like lemon rice, with lemon, turmeric, mustard seeds, curry leaves, roasted chana dal and coriander."], ["Leafy", "Methi sautéed with garlic, a pinch of jaggery to soften the bitterness, and lime."], ["Veggies", "Cabbage, carrot and French beans as a thoran, with fresh coconut, mustard seeds, curry leaves and a little green chilli."], ["Topping", "Sweet-sour kokum candy bits. Roasted coconut chips with salt and pepper for crunch."], ["Dressing", "Solkadhi dressing: coconut milk, kokum, garlic, roasted jeera, hing and coriander. Cooling and good for digestion."]], "macros": ["580–680 kcal", "P 26–32g", "C 75–90g", "F 18–24g"], "soup": "Pumpkin Ginger Soup", "soupEmoji": "🎃", "soupStyle": "thick", "soupDesc": "Red pumpkin slow-cooked with onion, fresh ginger and a little coconut milk, blended velvety smooth and finished with black pepper. Its soft sweetness balances the tangy kokum bowl.", "soupMac": "110 kcal · 2g P · 16g C · 4g F", "combo": "690–790 kcal · 28–34g protein"}, {"day": "Wednesday", "date": "Wed 23 Dec", "iso": "2026-12-23", "name": "Winter Fireside", "emoji": "🔥", "theme": "PUNJABI WINTER KITCHEN", "short": "Pindi-style rajma and kabuli chana over matar pulao, with sarson-palak saag and roasted winter veggies.", "desc": "Rajma and kabuli chana are cooked pindi-style, dry and dark with anardana, amchur, ginger and a little ghee. They're served over brown rice matar pulao, with sarson and palak saag and cauliflower, carrot and mooli roasted with ajwain and achari masala. Topped with fresh ber chaat and garlic-amchur roasted chana, and dressed with a mint and roasted ajwain curd.", "heat": "Medium", "inside": [["Protein", "Rajma and kabuli chana cooked pindi-style, dry and dark with anardana, amchur, ginger and a little ghee."], ["Grain", "Brown rice matar pulao with saunf, bay leaf and green peas."], ["Leafy", "Sarson and palak saag sautéed in ghee with garlic, ginger and a pinch of jaggery."], ["Veggies", "Cauliflower, carrot and winter mooli, roasted with ajwain, amchur and a little achari masala."], ["Topping", "Fresh ber (winter jujube) chaat with black salt and chilli. Garlic-amchur roasted chana for crunch."], ["Dressing", "Mint and roasted ajwain curd with ginger and black salt."]], "macros": ["560–660 kcal", "P 24–30g", "C 85–100g", "F 14–20g"], "soup": "Tomato Dhaniya Shorba", "soupEmoji": "🍅", "soupStyle": "light", "soupDesc": "A warm tomato shorba with roasted jeera, black pepper, a ghee-jeera tadka and lots of fresh coriander. It's tangy and soothing, and suits the hearty Punjabi bowl.", "soupMac": "80 kcal · 2g P · 12g C · 3g F", "combo": "640–740 kcal · 26–32g protein"}, {"day": "Thursday", "date": "Thu 24 Dec", "iso": "2026-12-24", "name": "Mustard Meadow", "emoji": "🌼", "theme": "BENGALI", "short": "Paneer and peas in a mild mustard-posto sauce over kalonji brown rice, with lal maath and panch phoron veggies.", "desc": "Paneer and green peas in a mild mustard and poppy seed (posto) sauce with ginger and a pinch of sugar, over brown rice tempered with kalonji, ghee and lemon. Alongside are red amaranth sautéed with garlic and kalonji, and pumpkin, green beans and radish roasted with panch phoron and a little mustard oil. Topped with aam papad bits and mustard-oil puffed rice, and dressed with a light ginger-jaggery-tamarind chutney.", "heat": "Mild", "inside": [["Protein", "Paneer and green peas in a mild mustard and poppy seed (posto) sauce with ginger and a pinch of sugar."], ["Grain", "Brown rice tempered with kalonji, ghee and lemon."], ["Leafy", "Red amaranth (lal maath) sautéed with garlic, kalonji and salt."], ["Veggies", "Pumpkin, green beans and radish, roasted with panch phoron and a little mustard oil."], ["Topping", "Aam papad bits with black salt and chilli. Puffed rice tossed in mustard oil and chaat masala for crunch."], ["Dressing", "Ginger, jaggery and tamarind with roasted jeera and saunf, like a light saunth chutney."]], "macros": ["600–700 kcal", "P 26–32g", "C 70–85g", "F 24–30g"], "soup": "Yellow Moong & Lauki Soup", "soupEmoji": "🍲", "soupStyle": "thick", "soupDesc": "Yellow moong and bottle gourd cooked soft with turmeric and hing, blended thick, then finished with a ghee-jeera tadka, black pepper and lemon. It's comforting, mild, and adds extra protein.", "soupMac": "120 kcal · 7g P · 17g C · 3g F", "combo": "720–820 kcal · 33–39g protein"}, {"day": "Friday", "date": "Fri 25 Dec", "iso": "2026-12-25", "name": "Wok & Roll", "emoji": "🥡", "theme": "INDO-CHINESE HAKKA", "short": "Honey-ginger-garlic soya chunks and peas over Hakka noodles, with bok choy and wok-fired veggies.", "desc": "Soya chunks and green peas in a mild honey, ginger and garlic glaze with a little soy sauce, served over whole-wheat Hakka noodles with spring onion and toasted sesame oil. Alongside are sautéed bok choy and cabbage, and broccoli, capsicum and carrot stir-fried on high heat. Topped with quick-pickled mooli and crispy garlic and sesame, and dressed with ginger, lemon, honey, sesame and mint.", "heat": "Mild", "inside": [["Protein", "Soya chunks and green peas in a mild honey, ginger and garlic glaze with a little soy sauce."], ["Grain", "Whole-wheat Hakka noodles tossed with spring onion, toasted sesame oil, salt and white pepper."], ["Leafy", "Bok choy and cabbage sautéed with ginger, garlic and a few drops of soy sauce."], ["Veggies", "Broccoli, capsicum and carrot, stir-fried on high heat with ginger, garlic and black pepper."], ["Topping", "Quick-pickled mooli with vinegar, salt, sugar and chilli flakes. Crispy garlic and sesame for crunch."], ["Dressing", "Ginger, lemon, honey and toasted sesame with mint."]], "macros": ["540–640 kcal", "P 32–38g", "C 70–85g", "F 14–20g"], "soup": "Sweet Corn & Spring Onion Soup", "soupEmoji": "🌽", "soupStyle": "semi-thick", "soupDesc": "A homestyle sweet corn soup with creamed and whole corn, garlic, spring onion and white pepper, lightly thickened. It's mild and sweet beside the savoury Hakka bowl.", "soupMac": "100 kcal · 3g P · 18g C · 2g F", "combo": "640–740 kcal · 35–41g protein"}, {"day": "Saturday", "date": "Sat 26 Dec", "iso": "2026-12-26", "name": "Desert Gold", "emoji": "🏜️", "theme": "RAJASTHANI", "short": "Dry panchmel dal and ajwain besan gatte over bajra pulao, with bathua or palak and roasted veggies.", "desc": "Dry panchmel dal (five lentils) with a ghee, jeera, hing and amchur tadka, and steamed besan gatte pan-seared with ajwain and coriander, over bajra pulao with ghee, jeera, garlic and green peas. Alongside are sautéed bathua or palak, and turnip, carrot and green peas roasted with saunf and coriander seed. Topped with pomegranate chaat and garlic-amchur roasted chana, and dressed with a spiced chaas.", "heat": "Mild-medium", "inside": [["Protein", "Dry panchmel dal (five lentils) with a ghee, jeera, hing and amchur tadka. Steamed besan gatte pan-seared with ajwain and coriander."], ["Grain", "Bajra pulao with ghee, jeera, garlic and green peas."], ["Leafy", "Bathua or palak sautéed with garlic, ghee and roasted jeera."], ["Veggies", "Turnip, carrot and green peas, roasted with saunf, coriander seed and a little ghee."], ["Topping", "Pomegranate with black salt, chilli and chaat masala. Garlic-amchur roasted chana for crunch."], ["Dressing", "Spiced chaas: thick buttermilk with roasted jeera, hing, saunf and mint."]], "macros": ["580–680 kcal", "P 26–32g", "C 85–100g", "F 14–20g"], "soup": "Lemon Coriander Ginger Soup", "soupEmoji": "🍋", "soupStyle": "light", "soupDesc": "A clear broth with finely chopped vegetables, lots of fresh coriander, ginger and a squeeze of lemon. It's a light partner to the hearty dal bowl.", "soupMac": "70 kcal · 3g P · 10g C · 2g F", "combo": "650–750 kcal · 29–35g protein"}];
-var LASTWEEK = [{"date": "Mon 14 Dec", "bowl": "Coconut Coast Crunch", "soup": "Oats & Mixed Vegetable Soup"}, {"date": "Tue 15 Dec", "bowl": "Sweet-Tangy Garden Party", "soup": "Gujarati Tomato Shorba"}, {"date": "Wed 16 Dec", "bowl": "Northern Lights Bowl", "soup": "Roasted Garlic & Potato Soup"}, {"date": "Thu 17 Dec", "bowl": "Pearl City Treasure", "soup": "Hyderabadi Vegetable Marag"}, {"date": "Fri 18 Dec", "bowl": "Royal Saffron Court", "soup": "Cream of Turnip & Apple Soup"}, {"date": "Sat 19 Dec", "bowl": "Sweet & Sour Seaside Story", "soup": "Cream of Green Beans & Almond Soup"}];
-var LAST_LABEL = "Week 74 (14–19 Dec 2026)";
+var WEEK_NO = 76;
+var WEEK_LABEL = "28 Dec 2026 – 2 Jan 2027";
+var WEEKLY = [{"day": "Monday", "date": "Mon 28 Dec", "iso": "2026-12-28", "name": "Lemongrass Lagoon", "emoji": "🌴", "theme": "THAI GREEN CURRY × SOUTH INDIAN", "short": "Lemongrass-basil green curry paneer and moong sprouts with podi-ghee mini idlis and garlic spinach.", "desc": "Pan-seared paneer and green moong sprouts coated in a thick lemongrass and basil green curry. Served with podi-ghee mini idlis, garlic spinach, and zucchini spaghetti with carrot coins and baby corn. Finished with chilli-honey orange segments, coconut podi peanuts and a coconut, lime and saunf dressing.", "heat": "Mild", "inside": [["Protein", "Pan-seared paneer and green moong sprouts coated in a thick lemongrass and basil green curry"], ["Grain", "Podi-ghee mini idlis"], ["Leafy", "Garlic spinach"], ["Veggies", "Zucchini spaghetti with carrot coins and baby corn"], ["Topping", "Chilli-honey orange segments, coconut podi peanuts"], ["Dressing", "Coconut, lime and saunf dressing"]], "macros": ["620–720 kcal", "P 28–34g", "C 70–85g", "F 24–30g"], "soup": "Pumpkin Coconut Lemongrass", "soupEmoji": "🎃", "soupStyle": "thick, mild, comforting", "soupDesc": "Roasted pumpkin simmered with coconut milk, lemongrass and garlic, then blended velvety smooth. Served with garlic-herb lavash.", "soupMac": "220–260 kcal · 6–8g P · 28–34g C · 9–12g F", "combo": "840–980 kcal · 34–42g protein"}, {"day": "Tuesday", "date": "Tue 29 Dec", "iso": "2026-12-29", "name": "Smoky Souk Sunset", "emoji": "🌅", "theme": "SHAWARMA × MAHARASHTRIAN", "short": "Shawarma-spiced soya and chickpeas on garlic peanut hummus, with lemon quinoa and roasted veggies.", "desc": "Shawarma-spiced soya chunks and chickpeas, roasted until the edges caramelise, on a roasted garlic peanut hummus. Served with herby lemon quinoa, garlic-amchur greens, roasted beetroot, charred carrot batons and bell peppers. Topped with saunf-spiced dates, karale-chutney pita chips and a mint-garlic curd dressing.", "heat": "Mild-medium", "inside": [["Protein", "Shawarma-spiced soya chunks and chickpeas, roasted until the edges caramelise, on a roasted garlic peanut hummus"], ["Grain", "Herby lemon quinoa"], ["Leafy", "Garlic-amchur greens"], ["Veggies", "Roasted beetroot, charred carrot batons and bell peppers"], ["Topping", "Saunf-spiced dates, karale-chutney pita chips"], ["Dressing", "Mint-garlic curd dressing"]], "macros": ["600–700 kcal", "P 32–38g", "C 70–85g", "F 20–26g"], "soup": "Roasted Tomato Basil & Moong", "soupEmoji": "🍅", "soupStyle": "thick, mild, comforting", "soupDesc": "Fire-roasted tomatoes and yellow moong dal cooked thick with garlic, basil and a hint of jaggery. Served with ajwain pita chips.", "soupMac": "220–260 kcal · 11–14g P · 30–36g C · 5–8g F", "combo": "820–960 kcal · 43–52g protein"}, {"day": "Wednesday", "date": "Wed 30 Dec", "iso": "2026-12-30", "name": "Sizzle & Twirl", "emoji": "🍝", "theme": "ITALIAN SIZZLER × MUMBAI STREET", "short": "Rajma and sweet potato dabeli patties with pav bhaji marinara penne and caramelised cauliflower steaks.", "desc": "Grilled rajma and sweet potato patties seasoned with dabeli masala, served with whole-wheat penne in a buttery pav bhaji marinara. On the side are garlic-butter spinach, caramelised cauliflower steaks, French beans and charred corn. Finished with honey-chaat kiwi, dabeli-masala peanuts and a garlic-herb curd dressing.", "heat": "Mild-medium", "inside": [["Protein", "Grilled rajma and sweet potato patties seasoned with dabeli masala"], ["Grain", "Whole-wheat penne in a buttery pav bhaji marinara"], ["Leafy", "Garlic-butter spinach"], ["Veggies", "Caramelised cauliflower steaks, French beans and charred corn"], ["Topping", "Honey-chaat kiwi, dabeli-masala peanuts"], ["Dressing", "Garlic-herb curd dressing"]], "macros": ["640–740 kcal", "P 28–34g", "C 90–105g", "F 18–24g"], "soup": "Roasted Cauliflower & White Bean", "soupEmoji": "🫘", "soupStyle": "thick, mild, comforting", "soupDesc": "Golden roasted cauliflower blended with white beans, garlic, pepper and a touch of butter. Served with whole-wheat garlic bread.", "soupMac": "250–290 kcal · 12–15g P · 32–38g C · 7–10g F", "combo": "890–1030 kcal · 40–49g protein"}, {"day": "Thursday", "date": "Thu 31 Dec", "iso": "2026-12-31", "name": "Crimson Coconut Crush", "emoji": "🥥", "theme": "THAI RED CURRY × GUJARATI", "short": "Methi muthiya and chickpeas in a Thai red curry-chunda glaze over coconut-lime brown rice.", "desc": "Sesame-tossed methi muthiya and chickpeas in a sweet-sour Thai red curry and chunda glaze. Served with coconut-lime brown rice, garlic-soy spinach, and wok-tossed carrot spaghetti, broccoli and red pepper. Topped with jaggery-caramelised figs, sesame-peanut brittle, mint-glazed saunf and a chunda-lime sesame dressing.", "heat": "Mild", "inside": [["Protein", "Sesame-tossed methi muthiya and chickpeas in a sweet-sour Thai red curry and chunda glaze"], ["Grain", "Coconut-lime brown rice"], ["Leafy", "Garlic-soy spinach"], ["Veggies", "Wok-tossed carrot spaghetti, broccoli and red pepper"], ["Topping", "Jaggery-caramelised figs, sesame-peanut brittle, mint-glazed saunf"], ["Dressing", "Chunda-lime sesame dressing"]], "macros": ["620–720 kcal", "P 24–30g", "C 85–100g", "F 20–26g"], "soup": "Sweet Corn Coconut Chowder", "soupEmoji": "🌽", "soupStyle": "thick, mild, comforting", "soupDesc": "Creamy sweet corn and potato chowder with coconut milk, mild pepper and spring onion. Served with methi khakhra.", "soupMac": "250–290 kcal · 7–9g P · 34–40g C · 9–12g F", "combo": "870–1010 kcal · 31–39g protein"}, {"day": "Friday", "date": "Fri 1 Jan", "iso": "2027-01-01", "name": "Fire Pop Fiesta", "emoji": "🌮", "theme": "PERI-PERI × MEXICAN × MAGGI MASALA", "short": "Peri-peri paneer and black beans on red pepper hummus, with smoky Mexican rice and charred pineapple.", "desc": "Peri-peri grilled paneer and black beans tossed in a roasted red pepper hummus. Served with smoky Mexican brown rice, garlic-lime lettuce, caramelised sweet potato wedges, zucchini half-moons and charred corn. Topped with chilli-salt charred pineapple, Maggi masala makhana and a peri-peri lime curd dressing.", "heat": "Medium", "inside": [["Protein", "Peri-peri grilled paneer and black beans tossed in a roasted red pepper hummus"], ["Grain", "Smoky Mexican brown rice"], ["Leafy", "Garlic-lime lettuce"], ["Veggies", "Caramelised sweet potato wedges, zucchini half-moons and charred corn"], ["Topping", "Chilli-salt charred pineapple, Maggi masala makhana"], ["Dressing", "Peri-peri lime curd dressing"]], "macros": ["620–720 kcal", "P 30–36g", "C 80–95g", "F 20–26g"], "soup": "Broccoli Almond", "soupEmoji": "🥦", "soupStyle": "thick, mild, comforting", "soupDesc": "Broccoli and toasted almonds blended into a thick, nutty soup with garlic and a little nutmeg. Served with herbed pav croutons.", "soupMac": "230–270 kcal · 9–12g P · 22–28g C · 11–14g F", "combo": "850–990 kcal · 39–48g protein"}, {"day": "Saturday", "date": "Sat 2 Jan", "iso": "2027-01-02", "name": "Golden Caramel Bloom", "emoji": "🍯", "theme": "ASIAN SPRING ROLL × SOUTH INDIAN × SALTED CARAMEL", "short": "Paneer and sprouts in sesame-chana dal hummus with baked spring rolls and gunpowder podi rice.", "desc": "Paneer and sprouts stir-fried in a sesame and chana dal chutney hummus, served with two baked soya-veg spring rolls. Alongside are gunpowder podi brown rice, ginger-garlic cabbage, carrot ribbons, beans and broccoli. Topped with salted jaggery caramel apricots, salted-caramel podi peanuts and a honey-soy sesame dressing.", "heat": "Mild", "inside": [["Protein", "Paneer and sprouts stir-fried in a sesame and chana dal chutney hummus, with two baked soya-veg spring rolls"], ["Grain", "Gunpowder podi brown rice"], ["Veggies", "Ginger-garlic cabbage, carrot ribbons, beans and broccoli"], ["Topping", "Salted jaggery caramel apricots, salted-caramel podi peanuts"], ["Dressing", "Honey-soy sesame dressing"]], "macros": ["640–740 kcal", "P 28–34g", "C 80–95g", "F 22–28g"], "soup": "Spinach & Green Pea", "soupEmoji": "🥬", "soupStyle": "thick, mild, comforting", "soupDesc": "Spinach and sweet green peas cooked with garlic and jeera, blended smooth with a light cream finish. Served with sesame toast.", "soupMac": "220–260 kcal · 10–13g P · 28–34g C · 6–9g F", "combo": "860–1000 kcal · 38–47g protein"}];
+var LASTWEEK = [{"date": "Mon 21 Dec", "bowl": "Citrus Spice Sunrise", "soup": "Garlic Pepper Clear Vegetable Soup"}, {"date": "Tue 22 Dec", "bowl": "Tangy Tide", "soup": "Pumpkin Ginger Soup"}, {"date": "Wed 23 Dec", "bowl": "Winter Fireside", "soup": "Tomato Dhaniya Shorba"}, {"date": "Thu 24 Dec", "bowl": "Mustard Meadow", "soup": "Yellow Moong & Lauki Soup"}, {"date": "Fri 25 Dec", "bowl": "Wok & Roll", "soup": "Sweet Corn & Spring Onion Soup"}, {"date": "Sat 26 Dec", "bowl": "Desert Gold", "soup": "Lemon Coriander Ginger Soup"}];
+var LAST_LABEL = "Week 75 (21–26 Dec 2026)";
 var HALF_PRICE=179, FULL_PRICE=280, SOUP_PRICE=120;
 var weekBowlState = {}; // i -> {qty,size,soup,soupQty}
 
@@ -1293,13 +1324,13 @@ function renderWeekly(){
       h+='<div class="soup-tog'+(s.soup?' on':'')+'" onclick="toggleWSoup('+i+')">';
       h+='<span class="soup-emo">'+b.soupEmoji+'</span><div class="soup-info">';
       h+='<div class="soup-name">'+esc(b.soup)+' <span class="soup-badge">+Rs '+SOUP_PRICE+'</span></div>';
-      h+='<div class="soup-desc-sm" style="font-style:italic;color:var(--soup);">Soup of the day · 200ml · '+esc(b.soupStyle)+'</div>';
+      h+='<div class="soup-desc-sm" style="font-style:italic;color:var(--soup);">Soup of the day · 300ml · '+esc(b.soupStyle)+'</div>';
       h+='<div class="soup-desc-sm">'+esc(b.soupDesc)+'</div>';
       h+='<div class="soup-mac">'+esc(b.soupMac)+'</div>';
       h+='<div class="soup-mac">Full bowl + soup: '+esc(b.combo)+'</div></div>';
       h+='<div class="soup-chk">✓</div></div>';
       if(s.soup){
-        h+='<div class="qty-row" style="margin-top:7px;"><div class="qty-lbl">Soup qty<small>Rs '+SOUP_PRICE+' each · 200ml</small></div>';
+        h+='<div class="qty-row" style="margin-top:7px;"><div class="qty-lbl">Soup qty<small>Rs '+SOUP_PRICE+' each · 300ml</small></div>';
         h+='<div class="qctrl"><button class="qbtn" onclick="chgWSoup('+i+',-1)"'+((s.soupQty||1)<=1?' disabled':'')+'>&#8722;</button>';
         h+='<span class="qnum">'+(s.soupQty||1)+'</span>';
         h+='<button class="qbtn" onclick="chgWSoup('+i+',1)">+</button></div></div>';
@@ -1326,10 +1357,10 @@ function syncWeeklyCart(){
     var b=WEEKLY[i];
     if(s.qty>0){
       var hf=(s.size==='half');
-      cart.push({id:'w-bowl-'+i,name:(hf?'Half':'Full')+' Bowl — '+b.name+' ('+b.date+')',label:(hf?'Half':'Full')+' Bowl',qty:s.qty,price:(hf?HALF_PRICE:FULL_PRICE),note:'',day:b.date,ref:b.name});
+      cart.push({id:'w-bowl-'+i,name:(hf?'Half':'Full')+' Bowl — '+b.name+' ('+b.date+')',label:(hf?'Half':'Full')+' Bowl',qty:s.qty,price:(hf?HALF_PRICE:FULL_PRICE),note:'',day:b.date,iso:b.iso,ref:b.name});
     }
     if(s.soup){
-      cart.push({id:'w-soup-'+i,name:'Soup — '+b.soup+' ('+b.date+')',label:'Soup (200ml): '+b.soup,qty:(s.soupQty||1),price:SOUP_PRICE,note:'',day:b.date,ref:b.name});
+      cart.push({id:'w-soup-'+i,name:'Soup — '+b.soup+' ('+b.date+')',label:'Soup (300ml): '+b.soup,qty:(s.soupQty||1),price:SOUP_PRICE,note:'',day:b.date,iso:b.iso,ref:b.name});
     }
   }
   updateFloat();
@@ -1512,6 +1543,9 @@ function buildCheckoutSummary(){
   h+='<div class="cnt-box">'+esc(countsText())+'</div>';
   sc.innerHTML=h;
   if(sb) sb.style.display=hasSub()?'block':'none';
+  var db=document.getElementById('dateBlock'); if(db) db.style.display=needsDate()?'block':'none';
+  var wd=document.getElementById('whenDate'); if(wd) wd.min=localISO();
+  var sd=document.getElementById('subStart'); if(sd) sd.min=localISO();
 }
 function chkQty(id,d){
   if(id.indexOf('w-bowl-')===0){var s=getWS(parseInt(id.slice(7),10)); s.qty=Math.max(0,s.qty+d);}
@@ -1530,24 +1564,49 @@ function setDtype(v){
   document.getElementById('pickupBlock').style.display=(v===1?'block':'none');
 }
 
+function needsDate(){
+  return cart.some(function(c){var s=secOf(c);return s!=='weekly'&&s!=='sub';});
+}
+function selVal(id){var e=document.getElementById(id);return e?e.value:'';}
 function collectCust(){
-  var del=(custInfo.dtype==='delivery');
+  var del=(custInfo.dtype==='delivery'), cb=document.getElementById('confirmChk');
   return {
-    name:val('custName'), phone:normPhone(val('custPhone')), dtype:custInfo.dtype,
+    name:val('custName'), phone:normPhone(val('custPhone')), alt:normPhone(val('custAlt')), dtype:custInfo.dtype,
     addr:del?val('custAddr'):'', area:del?val('custArea'):'', lmk:del?val('custLandmark'):'',
-    pin:del?val('custPin').replace(/\D/g,''):'', req:val('specialReq'), subStart:val('subStart')
+    pin:del?val('custPin').replace(/\D/g,''):'', map:del?val('custMap'):'', instr:del?val('custInstr'):'',
+    when:needsDate()?val('whenDate'):'', subStart:val('subStart'),
+    pay:selVal('payMode'), allergy:selVal('allergyMode'), req:val('specialReq'),
+    confirmed:!!(cb&&cb.checked)
   };
 }
 function validateCust(c){
   if(cart.length===0) return 'Your cart is empty — add something first.';
-  if(!c.name) return 'Please enter your name 😊';
-  if(c.phone.length!==10) return 'Enter your 10-digit WhatsApp number 📱';
+  var today=localISO();
+  var past=cart.filter(function(x){return x.iso&&x.iso<today;});
+  if(past.length){
+    var dd=[]; past.forEach(function(x){if(dd.indexOf(x.day)<0)dd.push(x.day);});
+    return dd.join(', ')+' has already passed. Please remove it from Your Order (tap − ) 🙏';
+  }
+  if(c.name.length<2) return 'Please enter your name 😊';
+  if(!/^[6-9]\d{9}$/.test(c.phone)) return 'Enter a valid 10-digit WhatsApp number 📱';
+  if(c.alt && !/^[6-9]\d{9}$/.test(c.alt)) return 'Alternate number should be a valid 10-digit number';
   if(c.dtype==='delivery'){
     if(!c.addr) return 'Please enter your flat / house / building 🏠';
     if(!c.area) return 'Please enter your street & area 📍';
-    if(c.pin && c.pin.length!==6) return 'PIN code should be 6 digits';
+    if(c.pin.length!==6) return 'Please enter your 6-digit PIN code';
   }
-  if(hasSub() && !c.subStart) return 'Please choose your subscription start date 📅';
+  if(needsDate()){
+    if(!c.when) return 'Please choose the date for your Classics / Sips / Bakery items 📅';
+    if(c.when<today) return 'That date has already passed — please choose today or later 📅';
+  }
+  if(hasSub()){
+    if(!c.subStart) return 'Please choose your subscription start date 📅';
+    if(c.subStart<today) return 'Subscription start date has already passed — pick today or later 📅';
+  }
+  if(!c.pay) return 'Please choose how you will pay 💰';
+  if(!c.allergy) return 'Please tell us about allergies (choose an option) 🥜';
+  if(c.allergy==='yes' && !c.req) return 'Please describe your allergy under Special Requests 🥜';
+  if(!c.confirmed) return 'Please tick the box to confirm your details ✅';
   return '';
 }
 
@@ -1568,7 +1627,15 @@ function buildMessage(c){
   var h=d.getHours(), ap=h>=12?'PM':'AM', h12=h%12; if(h12===0)h12=12;
   var oid='SAKU-'+String(d.getFullYear()).slice(2)+p2(d.getMonth()+1)+p2(d.getDate())+'-'+p2(h)+p2(d.getMinutes())+(c.phone?'-'+c.phone.slice(-4):'');
   lastOid=oid;
-  var nm=c.name||'(name not entered)', ph=c.phone?('+91 '+c.phone):'(number not entered)';
+  var NA='(not entered)';
+  var nm=c.name||NA, ph=c.phone?('+91 '+c.phone):NA;
+  var payTxt=c.pay==='upi'?'UPI':(c.pay==='cash'?(c.dtype==='delivery'?'Cash on delivery':'Cash on pick-up'):'(not chosen)');
+  var allTxt=c.allergy==='yes'?'YES':(c.allergy==='none'?'None':'(not answered)');
+  var days=[], lateToday=false, today=localISO();
+  cart.forEach(function(x){
+    if(secOf(x)==='weekly' && days.indexOf(x.day)<0) days.push(x.day);
+    if(x.iso && x.iso===today && h>=17) lateToday=true;
+  });
   var L=[];
   L.push('*SAKU HEALTHY BOWLS — NEW ORDER*');
   L.push('Order ID: '+oid);
@@ -1576,21 +1643,30 @@ function buildMessage(c){
   L.push('Weekly menu: Week '+WEEK_NO+' ('+WEEK_LABEL+')');
   L.push('');
   L.push('*📋 QUICK LIST ENTRY*');
-  L.push(nm+' | '+ph+' | '+countsText()+' | Special request: '+(c.req?'YES':'No')+' | Total: '+inr(cartTotal()));
+  L.push(nm+' | '+ph+' | '+countsText()+' | Allergy: '+allTxt+' | Special request: '+(c.req?'YES':'No')+' | Pay: '+payTxt+' | Total: '+inr(cartTotal()));
   L.push('');
   L.push('*👤 CUSTOMER*');
   L.push('Name: '+nm);
   L.push('WhatsApp: '+ph);
+  if(c.alt) L.push('Alternate number: +91 '+c.alt);
   if(c.dtype==='delivery'){
     L.push('Type: Home delivery');
-    L.push('Address: '+(c.addr||'(not entered)'));
-    L.push('Area: '+(c.area||'(not entered)'));
+    L.push('Address: '+(c.addr||NA));
+    L.push('Area: '+(c.area||NA));
     if(c.lmk) L.push('Landmark: near '+c.lmk);
-    if(c.pin) L.push('PIN: '+c.pin);
+    L.push('PIN: '+(c.pin||NA));
+    if(c.map) L.push('Map link: '+c.map);
+    if(c.instr) L.push('Delivery instructions: '+c.instr);
   } else {
-    L.push('Type: Self pick-up (Kothrud kitchen)');
+    L.push('Type: Self pick-up (Saku Kitchen, Kothrud)');
   }
-  if(hasSub()) L.push('Subscription starts: '+(c.subStart?fmtISO(c.subStart):'(date not chosen)'));
+  L.push('');
+  L.push('*📅 WHEN*');
+  var slot=(c.dtype==='delivery'?'delivery':'pick-up')+' 5:30–7:30 PM';
+  if(days.length) L.push('Bowls & soups: each on its menu day — '+days.join(', ')+' ('+slot+')');
+  if(needsDate()) L.push('Other items (Classics / Sips / Bakery): '+(c.when?fmtISO(c.when):NA)+' ('+slot+')');
+  if(hasSub()) L.push('Subscription starts: '+(c.subStart?fmtISO(c.subStart):NA));
+  if(lateToday) L.push('⚠ Includes today’s bowl, ordered after the 5 PM cut-off — please confirm availability.');
   L.push('');
   L.push('*🧾 ORDER DETAILS*');
   for(var s=0;s<SEC_ORDER.length;s++){
@@ -1610,12 +1686,17 @@ function buildMessage(c){
   L.push('*Items: '+cartCount()+'*  ('+countsText()+')');
   L.push('*TOTAL: '+inr(cartTotal())+'*');
   if(c.dtype==='delivery') L.push('(Delivery beyond 3 km may carry Rs 20–40 extra — we will confirm.)');
+  L.push('');
+  L.push('*🥜 ALLERGIES: '+allTxt+'*');
   if(c.req){ L.push(''); L.push('*💬 SPECIAL REQUEST*'); L.push(c.req); }
   var rl=ratingLines();
   if(rl.length){ L.push(''); L.push('*⭐ RATINGS — '+LAST_LABEL+'*'); L=L.concat(rl); }
   L.push('');
   L.push('*💰 PAYMENT*');
-  L.push('Cash or UPI · UPI ID: hngho95117130@barodampay (HNG HOSPITALITY LLP)');
+  L.push('Mode: '+payTxt+' · Amount: '+inr(cartTotal()));
+  if(c.pay==='upi') L.push('UPI ID: hngho95117130@barodampay (HNG HOSPITALITY LLP) — customer will send the payment screenshot here');
+  L.push('');
+  L.push(c.confirmed?'✅ Customer confirmed that the order, phone number and address are correct.':'⚠ Customer has not ticked the confirmation box yet.');
   L.push('');
   L.push('Thank you for choosing Saku! 🙏');
   return L.join('\n');
@@ -1637,7 +1718,7 @@ function placeOrder(){
   document.getElementById('tyTotal').textContent=inr(cartTotal());
   goNav('TY'); rain();
 }
-function showErr(id,msg){var e=document.getElementById(id);if(e){e.textContent=msg;e.className='err'+(msg?' show':'');}}
+function showErr(id,msg){var e=document.getElementById(id);if(e){e.textContent=msg;e.className='err'+(msg?' show':'');if(msg&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'center'});}}
 function startOver(){
   cart=[]; weekBowlState={}; wExpanded={}; ratings={}; selPlan=null;
   byoSel={base:null,protein:null,vegs:[],sauce:null,extras:[]};
@@ -1647,6 +1728,8 @@ function startOver(){
   var bb=document.getElementById('byoAddBtn'); if(bb){bb.textContent='Add My Bowl to Cart 🥣';bb.style.background='';}
   var bs=document.getElementById('byoStatus'); if(bs){bs.textContent='Select your base, protein and sauce to build your bowl!';bs.style.background='';bs.style.borderColor='';}
   var sr=document.getElementById('specialReq'); if(sr) sr.value='';
+  ['whenDate','allergyMode','custInstr'].forEach(function(i){var e=document.getElementById(i);if(e)e.value='';});
+  var cc=document.getElementById('confirmChk'); if(cc) cc.checked=false;
   var ss=document.getElementById('subStart'); if(ss) ss.value='';
   var pv=document.getElementById('msgPreview'); if(pv) pv.style.display='none';
   var pb=document.getElementById('prevBtn'); if(pb) pb.textContent='👁 Preview the message we will send';
